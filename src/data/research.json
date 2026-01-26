@@ -1,0 +1,68 @@
+[
+  {
+    "id": "1",
+    "title": "Scaling Vision-Language-Action Models for Robotics",
+    "summary": "We present our findings on scaling VLA models with improved spatial reasoning capabilities, achieving state-of-the-art performance on manipulation benchmarks.",
+    "category": "Research",
+    "date": "January 2025",
+    "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80",
+    "link": "#",
+    "external": false,
+    "tags": ["VLA", "Scaling", "Benchmarks"]
+  },
+  {
+    "id": "2",
+    "title": "Efficient Data Collection for Robot Learning",
+    "summary": "Introducing our novel approach to automated data collection that reduces the cost of high-quality robot demonstrations by 10x.",
+    "category": "Research",
+    "date": "December 2024",
+    "image": "https://images.unsplash.com/photo-1555255707-c07966088b7b?w=800&q=80",
+    "link": "#",
+    "external": false,
+    "tags": ["Data Collection", "Teleoperation", "Automation"]
+  },
+  {
+    "id": "3",
+    "title": "Getting Started with EZRobot Platform",
+    "summary": "A comprehensive guide to setting up your first project with EZRobot, from data collection to deployment.",
+    "category": "Tutorial",
+    "date": "November 2024",
+    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
+    "link": "#",
+    "external": false,
+    "tags": ["Getting Started", "Tutorial", "Platform"]
+  },
+  {
+    "id": "4",
+    "title": "Real-Time Inference on Edge Devices",
+    "summary": "Technical deep-dive into our optimization techniques for achieving sub-50ms inference latency on NVIDIA Jetson platforms.",
+    "category": "Technical",
+    "date": "October 2024",
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80",
+    "link": "#",
+    "external": false,
+    "tags": ["Edge Computing", "Optimization", "Jetson"]
+  },
+  {
+    "id": "5",
+    "title": "EZRobot Raises Series A Funding",
+    "summary": "We're excited to announce our Series A funding round to accelerate the development of embodied AI infrastructure.",
+    "category": "News",
+    "date": "September 2024",
+    "image": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&q=80",
+    "link": "#",
+    "external": false,
+    "tags": ["Funding", "Company News"]
+  },
+  {
+    "id": "6",
+    "title": "Multi-Embodiment Transfer Learning",
+    "summary": "How our models transfer learned skills across different robot platforms, from arms to mobile manipulators.",
+    "category": "Research",
+    "date": "August 2024",
+    "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80",
+    "link": "#",
+    "external": false,
+    "tags": ["Transfer Learning", "Multi-Robot", "Generalization"]
+  }
+]

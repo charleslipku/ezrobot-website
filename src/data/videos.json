@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1",
+    "title": "Mobile Manipulation Demo",
+    "description": "Watch our VLA model enabling a mobile robot to navigate and manipulate objects in complex environments.",
+    "thumbnail": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80",
+    "duration": "2:34",
+    "category": "Demo",
+    "type": "youtube",
+    "videoId": "dQw4w9WgXcQ"
+  },
+  {
+    "id": "2",
+    "title": "Data Collection Pipeline",
+    "description": "A walkthrough of our automated data collection system capturing diverse robot interactions.",
+    "thumbnail": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80",
+    "duration": "4:12",
+    "category": "Tutorial",
+    "type": "youtube",
+    "videoId": "dQw4w9WgXcQ"
+  },
+  {
+    "id": "3",
+    "title": "Edge Deployment on Jetson",
+    "description": "Real-time inference demonstration on NVIDIA Jetson Thor with sub-50ms latency.",
+    "thumbnail": "https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=800&q=80",
+    "duration": "3:45",
+    "category": "Technical",
+    "type": "youtube",
+    "videoId": "dQw4w9WgXcQ"
+  },
+  {
+    "id": "4",
+    "title": "Multi-Task Learning",
+    "description": "Showcasing how a single VLA model handles multiple manipulation tasks with zero-shot transfer.",
+    "thumbnail": "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=800&q=80",
+    "duration": "5:20",
+    "category": "Research",
+    "type": "youtube",
+    "videoId": "dQw4w9WgXcQ"
+  },
+  {
+    "id": "5",
+    "title": "Industrial Robot Integration",
+    "description": "EZRobot platform integrated with industrial robot arms for manufacturing automation.",
+    "thumbnail": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80",
+    "duration": "6:15",
+    "category": "Case Study",
+    "type": "youtube",
+    "videoId": "dQw4w9WgXcQ"
+  },
+  {
+    "id": "6",
+    "title": "Spatial Reasoning Capabilities",
+    "description": "Deep dive into our model's spatial reasoning abilities for precise object manipulation.",
+    "thumbnail": "https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?w=800&q=80",
+    "duration": "4:55",
+    "category": "Research",
+    "type": "youtube",
+    "videoId": "dQw4w9WgXcQ"
+  }
+]
