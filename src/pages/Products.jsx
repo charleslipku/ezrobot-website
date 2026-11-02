@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
 import GradientText from '../components/ui/GradientText'
+import usePageTitle from '../hooks/usePageTitle'
 
 const products = [
   {
@@ -69,6 +70,8 @@ const products = [
 ]
 
 const Products = () => {
+  usePageTitle('Products')
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -96,7 +99,7 @@ const Products = () => {
         <section
           key={product.id}
           id={product.id}
-          className={`py-20 ${index % 2 === 1 ? 'bg-dark-surface/30' : ''}`}
+          className={`py-20 scroll-mt-20 ${index % 2 === 1 ? 'bg-dark-surface/30' : ''}`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">

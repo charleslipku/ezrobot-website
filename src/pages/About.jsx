@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Target, Eye, Users, Linkedin, Twitter } from 'lucide-react'
 import Card from '../components/ui/Card'
 import GradientText from '../components/ui/GradientText'
+import usePageTitle from '../hooks/usePageTitle'
 
 const values = [
   {
@@ -55,6 +56,8 @@ const milestones = [
 ]
 
 const About = () => {
+  usePageTitle('About')
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}

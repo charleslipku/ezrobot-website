@@ -1,14 +1,36 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Calendar, ArrowRight, Tag, ExternalLink } from 'lucide-react'
+import { Calendar, ArrowRight, Tag, ExternalLink, CheckCircle } from 'lucide-react'
 import research from '../data/research.json'
 import Card from '../components/ui/Card'
 import GradientText from '../components/ui/GradientText'
+import usePageTitle from '../hooks/usePageTitle'
+import { submitForm } from '../lib/submitForm'
 
 const categories = ['All', 'Research', 'Technical', 'News', 'Tutorial']
 
 const Research = () => {
+  usePageTitle('Research')
   const [activeCategory, setActiveCategory] = useState('All')
+  const [email, setEmail] = useState('')
+  const [subscribeStatus, setSubscribeStatus] = useState('idle') // idle | loading | done | error
+
+  const handleSubscribe = async (e) => {
+    e.preventDefault()
+    if (!email) return
+    setSubscribeStatus('loading')
+    try {
+      await submitForm(
+        { email, type: 'newsletter' },
+        { subject: '[EZRobot Website] Newsletter subscription' }
+      )
+      setSubscribeStatus('done')
+      setEmail('')
+    } catch (error) {
+      console.error(error)
+      setSubscribeStatus('error')
+    }
+  }
 
   const filteredPosts = activeCategory === 'All'
     ? research
@@ -157,19 +179,39 @@ const Research = () => {
             <p className="text-text-secondary mb-8">
               Subscribe to our newsletter for the latest research updates and industry insights.
             </p>
-            <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-grow px-4 py-3 rounded-lg bg-dark-navy border border-white/10 text-white placeholder-text-muted focus:outline-none focus:border-primary transition-colors"
-              />
-              <button
-                type="submit"
-                className="px-6 py-3 rounded-lg bg-gradient-primary text-dark-navy font-semibold hover:shadow-lg hover:shadow-primary/30 transition-all"
+            {subscribeStatus === 'done' ? (
+              <div className="flex items-center justify-center gap-2 text-primary">
+                <CheckCircle size={20} />
+                <span>Thanks for subscribing!</span>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleSubscribe}
+                className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
               >
-                Subscribe
-              </button>
-            </form>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  aria-label="Email address"
+                  className="flex-grow px-4 py-3 rounded-lg bg-dark-navy border border-white/10 text-white placeholder-text-muted focus:outline-none focus:border-primary transition-colors"
+                />
+                <button
+                  type="submit"
+                  disabled={subscribeStatus === 'loading'}
+                  className="px-6 py-3 rounded-lg bg-gradient-primary text-dark-navy font-semibold hover:shadow-lg hover:shadow-primary/30 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {subscribeStatus === 'loading' ? 'Subscribing...' : 'Subscribe'}
+                </button>
+              </form>
+            )}
+            {subscribeStatus === 'error' && (
+              <p className="mt-3 text-sm text-red-400">
+                Subscription failed. Please try again later.
+              </p>
+            )}
           </motion.div>
         </div>
       </section>

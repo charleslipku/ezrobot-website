@@ -1,16 +1,13 @@
 import Header from './Header'
 import Footer from './Footer'
 
-const Layout = ({ children }) => {
-  return (
-    <div className="min-h-screen flex flex-col bg-dark-navy bg-grid-pattern">
-      <Header />
-      <main className="flex-1 pt-20">
-        {children}
-      </main>
-      <Footer />
-    </div>
-  )
-}
+const Layout = ({ children }) => (
+  <div className="site-shell">
+    <a className="skip-link" href="#main-content">Skip to content</a>
+    <Header />
+    <main id="main-content">{children}</main>
+    <Footer />
+  </div>
+)
 
 export default Layout
