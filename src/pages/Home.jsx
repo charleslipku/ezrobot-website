@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Crosshair, ScanLine, Workflow } from 'lucide-react'
 import VideoPlayer from '../components/ui/VideoPlayer'
+import HeroVideo from '../components/ui/HeroVideo'
 import usePageTitle from '../hooks/usePageTitle'
 import deploymentFilm from '../assets/video_no_subtitles_no_opening_caption.mp4'
 import conceptFilm from '../assets/285fb4df54d598223873affa55f96ab1_raw.mp4'
@@ -44,13 +45,16 @@ const Home = () => {
   return (
     <>
       <div className="home-opening">
-        <div className="orbital-grid" aria-hidden="true" />
-        <section className="hero container" aria-labelledby="hero-title">
+
+        <section className="hero" aria-labelledby="hero-title">
+          <HeroVideo src={deploymentFilm} poster={deploymentPoster} />
+          <div className="container hero-content">
           <div className="eyebrow"><span className="status-dot" /> OUT-OF-THE-BOX ROBOTICS</div>
           <h1 id="hero-title">Ready to work.<br /><span>Built to evolve.</span></h1>
-          <p className="hero-description">Robot hardware and an intelligent API, delivered as one system. Start with a warehouse workflow. Build capability through validated operating experience.</p>
+          <p className="hero-description">Out-of-the-box robot hardware. An intelligent API. Self-evolving agents for warehouse workflows.</p>
           <div className="hero-actions"><Link to="/contact" className="button button-dark">Discuss a pilot <ArrowUpRight size={17} /></Link><a href="#demonstration" className="button button-quiet">See EZRobot in action <ArrowDownRight size={18} /></a></div>
-          <div className="hero-pillars" aria-label="EZRobot product principles">
+          </div>
+          <div className="container hero-pillars" aria-label="EZRobot product principles">
             <a href="#delivery"><span>01</span> Out of the box <ArrowDownRight size={18} /></a>
             <a href="#self-evolving"><span>02</span> Self-evolving <ArrowDownRight size={18} /></a>
             <a href="#delivery"><span>03</span> Hardware + API <ArrowDownRight size={18} /></a>
@@ -58,6 +62,7 @@ const Home = () => {
         </section>
 
         <section id="demonstration" className="container demonstration" aria-label="EZRobot demonstration films">
+          <div className="films-intro"><span className="eyebrow">[ EZROBOT IN ACTION ]</span><h2>See the work.<br /><span>Imagine what’s next.</span></h2><p>Real-world execution today.<br />A vision for intelligence that evolves.</p></div>
           <div className="video-grid">
             <article className="video-panel video-panel-primary">
               <div className="video-panel-heading"><span><i /> 01 / FIELD DEMONSTRATION</span><span>00:34</span></div>
