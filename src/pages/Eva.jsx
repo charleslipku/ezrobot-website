@@ -38,10 +38,10 @@ const Eva = () => {
     return (
       <section className="eva-live">
         <div className="eva-live-bar container">
-          <span className="eyebrow">EVA · running on this computer, port {conn.port}</span>
+          <span className="eyebrow">EVA · running on this computer, port {conn.port} · if the browser asks about local network access, choose Allow</span>
           <a className="text-link eva-open" href={src} target="_blank" rel="noreferrer">Open in its own tab <ArrowUpRight size={16} /></a>
         </div>
-        <iframe className="eva-frame" title="EVA chat" src={src} allow="clipboard-write" />
+        <iframe className="eva-frame" title="EVA chat" src={src} allow="clipboard-write; local-network-access" />
       </section>
     )
   }
