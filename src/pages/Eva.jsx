@@ -6,7 +6,8 @@ import usePageTitle from '../hooks/usePageTitle'
 // visitor opens the link `eva` prints (https://ezrobot.ai/eva#port=8765&k=...), frames the local chat window.
 // The access key stays in the URL fragment: it is never sent to this site.
 const REPO = 'https://github.com/ziyaow1010/EVA'
-const INSTALL = `curl -fsSL https://claude.ai/install.sh | bash   # Claude Code, then run \`claude\` once to sign in
+const INSTALL = `# Claude Code; run \`claude\` once afterwards to sign in
+curl -fsSL https://claude.ai/install.sh | bash
 git clone ${REPO} && cd EVA
 python3.10 -m venv .venv && . .venv/bin/activate
 pip install "pyrealsense2==2.56.5.9235" -e ".[real]"
@@ -33,7 +34,7 @@ const Eva = () => {
   }, [])
 
   if (conn) {
-    const src = `http://127.0.0.1:${conn.port}/#k=${encodeURIComponent(conn.k)}`
+    const src = `http://127.0.0.1:${conn.port}/#k=${encodeURIComponent(conn.k)}&theme=dark`
     return (
       <section className="eva-live">
         <div className="eva-live-bar container">
