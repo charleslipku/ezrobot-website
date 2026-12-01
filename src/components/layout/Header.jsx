@@ -35,6 +35,7 @@ const Header = () => {
           <Link to="/#delivery" onClick={() => setOpen(false)}>Hardware + API</Link>
           <Link to="/#self-evolving" onClick={() => setOpen(false)}>Self-evolving</Link>
           <Link to="/#demonstration" onClick={() => setOpen(false)}>In action</Link>
+          <Link to="/eva" onClick={() => setOpen(false)} aria-current={pathname === '/eva' ? 'page' : undefined}>Try EVA</Link>
           <Link to="/contact" className="nav-cta" aria-current={pathname === '/contact' ? 'page' : undefined}>
             Discuss a pilot <ArrowUpRight size={16} />
           </Link>
