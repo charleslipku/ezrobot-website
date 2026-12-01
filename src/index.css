@@ -488,4 +488,5 @@ h2 > span { color: #7e92a9; }
 .eva-live-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; flex-wrap: wrap; }
 .eva-open { margin-top: 0; font-size: 1rem; }
 .eva-frame { flex: 1; width: 100%; border: 0; border-top: 1px solid var(--line); background: #fff; }
+.eva-chat { display: block; height: 620px; max-height: 75vh; margin-top: 16px; border: 1px solid var(--line); border-radius: 4px; background: transparent; }
 @media (max-width: 700px) { .eva-page { padding-top: 32px; } }

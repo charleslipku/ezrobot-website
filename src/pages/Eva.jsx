@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 import { ArrowUpRight, Copy, Check } from 'lucide-react'
 import usePageTitle from '../hooks/usePageTitle'
 
-// EVA runs on the visitor's own computer (next to their robot). This page shows how to start it and, once the
-// visitor opens the link `eva` prints (https://ezrobot.ai/eva#port=8765&k=...), frames the local chat window.
+// Anyone can talk to EVA here at once: the page frames EVA's website chat (talk only, it runs nothing). To control a
+// robot, EVA runs on the visitor's own computer; once the visitor opens the link `eva` prints
+// (https://ezrobot.ai/eva#port=8765&k=...), the page frames that local chat window instead.
 // The access key stays in the URL fragment: it is never sent to this site.
+const PUBLIC_CHAT = 'https://eva-public.tail922380.ts.net/#theme=dark'
 const REPO = 'https://github.com/ziyaow1010/EVA'
 const INSTALL = `# Claude Code; run \`claude\` once afterwards to sign in
 curl -fsSL https://claude.ai/install.sh | bash
@@ -61,6 +63,13 @@ const Eva = () => {
         in a chat. It runs on the computer connected to your robot and uses your own Claude account.
         Supported today: UFACTORY xArm / 850 with the xArm Gripper and Intel RealSense D435 cameras.
       </p>
+
+      <h2 className="eva-h2">Ask EVA</h2>
+      <p className="quiet-note">
+        Ask what EVA can do, whether your robot is supported, or how to set it up. This chat only talks: it cannot
+        see or run anything on your computer.
+      </p>
+      <iframe className="eva-frame eva-chat" title="EVA chat" src={PUBLIC_CHAT} allow="clipboard-write" />
 
       <h2 className="eva-h2">1 · Install and start (Linux, Python 3.10+)</h2>
       <div className="eva-code">
