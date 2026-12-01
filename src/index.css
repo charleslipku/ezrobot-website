@@ -489,4 +489,8 @@ h2 > span { color: #7e92a9; }
 .eva-open { margin-top: 0; font-size: 1rem; }
 .eva-frame { flex: 1; width: 100%; border: 0; border-top: 1px solid var(--line); background: #fff; }
 .eva-chat { border-top: 0; background: transparent; }
+.eva-setup-link { align-self: center; display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 10px; padding: 6px 12px;
+  background: transparent; border: 0; color: var(--muted); font: inherit; font-size: .95rem; cursor: pointer; }
+.eva-setup-link:hover { color: var(--ink); }
+.eva-h2-first { margin-top: 12px; }
 @media (max-width: 700px) { .eva-page { padding-top: 32px; } }
