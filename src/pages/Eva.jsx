@@ -72,7 +72,8 @@ const Eva = () => {
         <h2 className="eva-h2 eva-h2-first">EVA runs on the computer connected to your robot</h2>
         <p className="quiet-note">
           There it can check your cameras and arm, calibrate and do tasks you describe in plain words.
-          Supported today: UFACTORY xArm / 850 with the xArm Gripper and two Intel RealSense D435 cameras.
+          Any arm, gripper or camera: EVA reads the maker's SDK and documentation and sets it up itself. Most proven so
+          far on UFACTORY xArm / 850 with Intel RealSense D435 cameras.
         </p>
 
         <h2 className="eva-h2">1 · Install once (Linux, Python 3.10)</h2>
