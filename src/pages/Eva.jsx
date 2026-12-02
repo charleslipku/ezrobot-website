@@ -1,31 +1,14 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, ArrowDown, Copy, Check } from 'lucide-react'
+import { useForm } from 'react-hook-form'
+import { ArrowUpRight, Check } from 'lucide-react'
 import usePageTitle from '../hooks/usePageTitle'
+import { CONTACT_EMAIL } from '../lib/submitForm'
 
-// The page opens on a chat box: it frames EVA's website chat (talk only, it runs nothing). Below it: how to run EVA on
-// the computer connected to the robot. The link `eva` prints (https://ezrobot.ai/eva#port=8765&k=...) frames that
-// local chat instead.
+// EVA sign-up: name, email and organization go to EZRobot's mailbox (FormSubmit) and to EVA's server (a copy we keep).
+// The link the local `eva` prints (https://ezrobot.ai/eva#port=8765&k=...) still frames that local chat.
 // The access key stays in the URL fragment: it is never sent to this site.
-const PUBLIC_CHAT = 'https://eva-public.tail922380.ts.net/#theme=dark'
-const INSTALL = `# 1. Claude Code (EVA's brain); run \`claude\` once afterwards to sign in
-curl -fsSL https://claude.ai/install.sh | bash
-# 2. EVA
-git clone https://github.com/ziyaow1010/EVA ~/EVA && cd ~/EVA
-python3.10 -m venv .venv && . .venv/bin/activate
-pip install "pyrealsense2==2.56.5.9235" -e ".[real]"`
-const START = 'cd ~/EVA && . .venv/bin/activate && eva'
-
-const CodeBlock = ({ text, label }) => {
-  const [copied, setCopied] = useState(false)
-  return (
-    <div className="eva-code">
-      <pre>{text}</pre>
-      <button type="button" className="eva-copy" aria-label={label} onClick={() => {
-        navigator.clipboard?.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500) })
-      }}>{copied ? <Check size={16} /> : <Copy size={16} />}</button>
-    </div>
-  )
-}
+const EVA_SERVER = 'https://eva-public.tail922380.ts.net'
+const MAIL_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`
 
 const readLink = (text) => {
   const m = /#(.*)$/.exec(text || '')
@@ -35,9 +18,22 @@ const readLink = (text) => {
   return k && port > 0 && port < 65536 ? { port, k } : null
 }
 
+const signUp = async (data) => {
+  const post = (url, body) => fetch(url, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body),
+  }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r })
+  const results = await Promise.allSettled([
+    post(MAIL_ENDPOINT, { ...data, _subject: `[EVA] Sign-up: ${data.name} (${data.org})`, _template: 'table', _captcha: 'false' }),
+    post(`${EVA_SERVER}/api/register`, data),
+  ])
+  if (!results.some((r) => r.status === 'fulfilled')) throw new Error('sign-up failed')
+}
+
 const Eva = () => {
   usePageTitle('EVA')
   const [conn, setConn] = useState(() => readLink(window.location.hash))
+  const [status, setStatus] = useState('idle')
+  const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm()
 
   useEffect(() => {
     const onHash = () => setConn(readLink(window.location.hash))
@@ -58,41 +54,39 @@ const Eva = () => {
     )
   }
 
+  const onSubmit = async (data) => {
+    setStatus('idle')
+    try {
+      await signUp({ name: data.name.trim(), email: data.email.trim(), org: data.org.trim() })
+      setStatus('sent')
+      reset()
+    } catch {
+      setStatus('error')
+    }
+  }
+
   return (
-    <>
-      <section className="eva-live">
-        <iframe className="eva-frame eva-chat" title="EVA chat" src={PUBLIC_CHAT} allow="clipboard-write" />
-        <button type="button" className="eva-setup-link" onClick={() => document.getElementById('eva-setup')?.scrollIntoView({ behavior: 'smooth' })}>
-          Run EVA on your own robot: how to set it up <ArrowDown size={16} />
-        </button>
-      </section>
-
-      <section id="eva-setup" className="container eva-page">
-        <div className="eyebrow">RUN EVA ON YOUR ROBOT</div>
-        <h2 className="eva-h2 eva-h2-first">EVA runs on the computer connected to your robot</h2>
-        <p className="quiet-note">
-          There it can check your cameras and arm, calibrate and do tasks you describe in plain words.
-          Any arm, gripper or camera: EVA reads the maker's SDK and documentation and sets it up itself. Most proven so
-          far on UFACTORY xArm / 850 with Intel RealSense D435 cameras.
-        </p>
-
-        <h2 className="eva-h2">1 · Install once (Linux, Python 3.10)</h2>
-        <CodeBlock text={INSTALL} label="Copy install commands" />
-
-        <h2 className="eva-h2">2 · Start EVA</h2>
-        <p className="quiet-note">Open a terminal and run:</p>
-        <CodeBlock text={START} label="Copy start command" />
-        <p className="quiet-note">
-          EVA's chat opens in your browser. Tell it what to do, e.g. “check my cameras and arm”.
-        </p>
-
-        <h2 className="eva-h2">Safety</h2>
-        <p className="quiet-note">
-          Before every arm motion EVA waits for you to press “Allow motion”, and “Stop” halts the arm. Keep the robot's
-          hardware emergency stop within reach and the workspace clear.
-        </p>
-      </section>
-    </>
+    <section className="container eva-page eva-signup">
+      <div className="eyebrow">EVA · ROBOT AGENT</div>
+      <h1>Get EVA for your robot.</h1>
+      <p className="body-large eva-lead">
+        EVA runs real robot arms from plain instructions: it sees through cameras, plans, and moves. Works with any arm,
+        gripper or camera. Sign up and we will send you access.
+      </p>
+      <div className="contact-form-wrap eva-form-wrap">
+        {status === 'sent' ? (
+          <div className="form-success" role="status"><Check size={32} /><h2>Thanks for signing up.</h2><p>We will email you your access to EVA soon.</p></div>
+        ) : (
+          <form onSubmit={handleSubmit(onSubmit)} noValidate className="pilot-form">
+            <div className="form-field"><label htmlFor="name">Name <span>*</span></label><input id="name" autoComplete="name" placeholder="Your name" aria-required="true" aria-invalid={Boolean(errors.name)} {...register('name', { required: 'Please enter your name.', validate: (v) => Boolean(v.trim()) || 'Please enter your name.' })} />{errors.name && <p className="field-error" role="alert">{errors.name.message}</p>}</div>
+            <div className="form-field"><label htmlFor="email">Email <span>*</span></label><input id="email" type="email" autoComplete="email" placeholder="you@company.com" aria-required="true" aria-invalid={Boolean(errors.email)} {...register('email', { required: 'Please enter your email.', pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Please enter a valid email address.' } })} />{errors.email && <p className="field-error" role="alert">{errors.email.message}</p>}</div>
+            <div className="form-field"><label htmlFor="org">Organization <span>*</span></label><input id="org" autoComplete="organization" placeholder="Company, university or lab" aria-required="true" aria-invalid={Boolean(errors.org)} {...register('org', { required: 'Please enter your organization.', validate: (v) => Boolean(v.trim()) || 'Please enter your organization.' })} />{errors.org && <p className="field-error" role="alert">{errors.org.message}</p>}</div>
+            {status === 'error' && <p className="field-error" role="alert">We couldn’t send your sign-up. Please try again or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>}
+            <button className="button button-dark submit-button" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Sending…' : 'Sign up'}<ArrowUpRight size={18} /></button>
+          </form>
+        )}
+      </div>
+    </section>
   )
 }
 
