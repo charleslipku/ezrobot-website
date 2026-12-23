@@ -79,6 +79,16 @@ const Home = () => {
         </section>
       </div>
 
+      <section className="customer-quote" aria-labelledby="customer-quote-label">
+        <div className="container">
+          <div className="section-topline"><span id="customer-quote-label">IN PRODUCTION</span><span>CUSTOMER STORY</span></div>
+          <figure>
+            <blockquote><p>“At Sunward Logistics, EZRobot runs nights and weekends, covering <strong>120+ hours of work a week</strong>, the same as three full-time staff. It costs less than one of those roles, so it <strong>paid for itself from day one</strong>.”</p></blockquote>
+            <figcaption><span className="status-dot" /><span>General Manager, <a href="https://www.sunward-usa.com/" target="_blank" rel="noopener noreferrer">Sunward Logistics<ArrowUpRight size={15} aria-hidden="true" /></a></span></figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section id="delivery" className="delivery-section" aria-labelledby="delivery-title">
         <div className="container">
           <div className="section-topline"><span>01 / HARDWARE + API</span><span>ONE INTEGRATED OFFERING</span></div>
